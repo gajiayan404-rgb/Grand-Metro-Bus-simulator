@@ -1,0 +1,125 @@
+{
+  "Fence1": {
+    "map": "Fence1_albedo.webp",
+    "roughnessMap": "Fence1_rough.webp",
+    "metalnessMap": "Fence1_metal.webp"
+  },
+  "FencePole": {
+    "map": "FencePole_albedo.webp",
+    "roughnessScalar": 0.31,
+    "metalnessScalar": 1,
+    "normalMap": "FencePole_nrml.webp"
+  },
+  "bin": {
+    "map": "bin_albedo.webp",
+    "roughnessScalar": 0.384,
+    "metalnessScalar": 0,
+    "normalMap": "bin_nrml.webp"
+  },
+  "binlid": {
+    "map": "binlid_albedo.webp",
+    "roughnessMap": "binlid_rough.webp",
+    "metalnessScalar": 0,
+    "normalMap": "binlid_nrml.webp"
+  },
+  "binpole1": {
+    "map": "binpole1_albedo.webp",
+    "roughnessMap": "binpole1_rough.webp",
+    "metalnessScalar": 1
+  },
+  "camerahold": {
+    "map": "camerahold_albedo.webp",
+    "roughnessScalar": 0.4,
+    "metalnessScalar": 0
+  },
+  "grass1": {
+    "map": "grass1_albedo.webp",
+    "roughnessScalar": 0.298,
+    "metalnessScalar": 0
+  },
+  "lambert10SG": {
+    "map": "lambert10SG_albedo.webp",
+    "roughnessMap": "lambert10SG_rough.webp",
+    "metalnessMap": "lambert10SG_metal.webp"
+  },
+  "lambert11SG": {
+    "map": "lambert11SG_albedo.webp",
+    "roughnessMap": "lambert11SG_rough.webp",
+    "metalnessScalar": 0
+  },
+  "lambert12SG": {
+    "map": "lambert12SG_albedo.webp",
+    "roughnessMap": "lambert12SG_rough.webp",
+    "metalnessScalar": 0
+  },
+  "lambert13SG": {
+    "map": "lambert13SG_albedo.webp",
+    "roughnessScalar": 0.051,
+    "metalnessScalar": 0
+  },
+  "lambert14SG": {
+    "map": "lambert14SG_albedo.webp",
+    "roughnessScalar": 0.399,
+    "metalnessMap": "lambert14SG_metal.webp"
+  },
+  "lambert15SG": {
+    "map": "lambert15SG_albedo.webp",
+    "roughnessScalar": 0.298,
+    "metalnessScalar": 0,
+    "normalMap": "lambert15SG_nrml.webp"
+  },
+  "lambert16SG": {
+    "map": "lambert16SG_albedo.webp",
+    "roughnessMap": "lambert16SG_rough.webp",
+    "metalnessScalar": 0
+  },
+  "lambert17SGcamera": {
+    "map": "lambert17SGcamera_albedo.webp",
+    "roughnessScalar": 0.098,
+    "metalnessScalar": 0
+  },
+  "lambert3SG": {
+    "map": "lambert3SG_albedo.webp",
+    "roughnessScalar": 0.593,
+    "metalnessScalar": 0,
+    "normalMap": "lambert3SG_nrml.webp"
+  },
+  "lambert4SG": {
+    "map": "lambert4SG_albedo.webp",
+    "roughnessMap": "lambert4SG_rough.webp",
+    "metalnessScalar": 0,
+    "normalMap": "lambert4SG_nrml.webp"
+  },
+  "lambert5SG": {
+    "map": "lambert5SG_albedo.webp",
+    "roughnessMap": "lambert5SG_rough.webp",
+    "metalnessScalar": 1
+  },
+  "lambert6SG": {
+    "map": "lambert6SG_albedo.webp",
+    "roughnessMap": "lambert6SG_rough.webp",
+    "metalnessScalar": 0,
+    "normalMap": "lambert6SG_nrml.webp"
+  },
+  "lambert7SG": {
+    "map": "lambert7SG_albedo.webp",
+    "roughnessMap": "lambert7SG_rough.webp",
+    "metalnessScalar": 0.22
+  },
+  "lambert8SG": {
+    "map": "lambert8SG_albedo.webp",
+    "roughnessMap": "lambert8SG_rough.webp",
+    "metalnessScalar": 0
+  },
+  "lambert9SG": {
+    "map": "lambert9SG_albedo.webp",
+    "roughnessMap": "lambert9SG_rough.webp",
+    "metalnessScalar": 0
+  },
+  "machine1": {
+    "map": "machine1_albedo.webp",
+    "roughnessScalar": 0.313,
+    "metalnessMap": "machine1_metal.webp",
+    "normalMap": "machine1_nrml.webp"
+  }
+}
