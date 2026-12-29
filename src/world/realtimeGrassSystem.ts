@@ -3,6 +3,7 @@ import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js
 import type { BoxCollider } from '../types/game';
 import { getTerrainHeight, pointToSegmentDistSq, WATER_Y } from './elevation';
 import { BUS_STOPS, INTERSECTIONS, ROAD_SEGMENTS } from './roadNetwork';
+import { isInCentralDepotLot } from './centralDepotBuilder';
 import { GAS_STATIONS } from './gasStationSystem';
 
 const GRASS_TEX_URLS = [
@@ -98,8 +99,8 @@ function isGrassValidPoint(x: number, z: number, colliders: BoxCollider[]): numb
   // Strictly on grassy biomes: above water/sand (+0.52m) and below rocky alpine peaks (+14.2m)
   if (y < WATER_Y + 0.52 || y > 14.2) return null;
 
-  // Exclude Central Metro Terminal concrete concourse & Sunrise Bus Depot pad
-  if (x > -34 && x < 2 && z > 42 && z < 94) return null;
+  // Exclude Central Metro Bus Depot island/apron & Sunrise Bus Depot pad
+  if (isInCentralDepotLot(x, z, 1.5)) return null;
   if (Math.hypot(x - 610, z + 210) < 21) return null;
 
   // Exclude road surfaces & sidewalks

@@ -88,8 +88,8 @@ export class BusGameEngine {
   private lastFrameMs = 0;
   private animId = 0;
   private camModeIdx = 0;
-  private camSmoothPos = new THREE.Vector3(-6, 6, 54);
-  private camSmoothLook = new THREE.Vector3(-6, 2, 68);
+  private camSmoothPos = new THREE.Vector3(-10.6, 5.2, 60);
+  private camSmoothLook = new THREE.Vector3(-10.6, 2.0, 74);
   private orbitYaw = 0;
   private orbitPitch = 0.2;
   private orbitZoom = 1.0;

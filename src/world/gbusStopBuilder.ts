@@ -62,7 +62,9 @@ export function computeGBusStopPlacement(stop: BusStopDef): GBusStopPlacement {
   let scaleX = 1.0;
   let scaleYZ = 1.0;
 
-  if (stop.id === 'stop_tokyo_shuto') {
+  if (stop.id === 'stop_central_hub') {
+    curbOffset = -2.75;
+  } else if (stop.id === 'stop_tokyo_shuto') {
     curbOffset = -2.35;
   } else if (stop.id === 'stop_barc_olympic') {
     // Tight viaduct guardrail ledge (4.70m from bay center): nestle pad cleanly inside ledge
@@ -71,7 +73,12 @@ export function computeGBusStopPlacement(stop: BusStopDef): GBusStopPlacement {
     scaleYZ = 0.88;
   }
 
-  let baseY = hasSidewalk ? roadBaseY + 0.145 : roadBaseY + 0.04;
+  let baseY =
+    stop.id === 'stop_central_hub'
+      ? roadBaseY + 0.185
+      : hasSidewalk
+        ? roadBaseY + 0.145
+        : roadBaseY + 0.04;
   if (!hasSidewalk) {
     // On terrain/mountain shoulders, clamp gently so back glass never sinks nor front pad floats
     const backX = stop.x + (curbOffset - 2.1 * scaleX) * cosH;
@@ -98,6 +105,13 @@ export function buildGBusStopSystem(stops: BusStopDef[]): GBusStopSystemRefs {
 
   const buildMatrixForStop = (pl: GBusStopPlacement): THREE.Matrix4 => {
     const { stop, curbOffset, baseY, scaleX, scaleYZ } = pl;
+    if (stop.id === 'stop_central_hub') {
+      dummy.position.set(stop.x, -40, stop.z);
+      dummy.rotation.set(0, 0, 0);
+      dummy.scale.setScalar(0.0001);
+      dummy.updateMatrix();
+      return dummy.matrix.clone();
+    }
     const sinH = Math.sin(stop.heading);
     const cosH = Math.cos(stop.heading);
     dummy.position.set(stop.x + curbOffset * cosH, baseY, stop.z - curbOffset * sinH);

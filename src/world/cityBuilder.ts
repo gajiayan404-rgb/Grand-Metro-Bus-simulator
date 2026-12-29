@@ -42,6 +42,7 @@ import { createGasStationSystem, type GasStationSystemRefs } from './gasStationS
 import { buildRealtimeGrassSystem } from './realtimeGrassSystem';
 import { createAnimatedWaterMaterial } from '../graphics/waterShader';
 import { createProceduralBuildingBuilder } from './proceduralBuildings';
+import { buildCentralBusDepot, isInCentralDepotLot } from './centralDepotBuilder';
 import {
   buildBatchedTrafficSignals,
   createIntersectionLensSet,
@@ -92,6 +93,7 @@ function isNearAnyRoad(x: number, z: number, margin: number): boolean {
 }
 
 function isNearAnyStop(x: number, z: number, margin: number): boolean {
+  if (isInCentralDepotLot(x, z, Math.max(2, margin * 0.35))) return true;
   for (const s of BUS_STOPS) {
     if (Math.hypot(x - s.x, z - s.z) < margin) return true;
   }
@@ -359,7 +361,8 @@ export function buildCityWorld(
                 Math.abs(midX - int.x) < int.size * 0.56 &&
                 Math.abs(midZ - int.z) < int.size * 0.56
             );
-            if (!insideInt) {
+            const inCentralDepot = isInCentralDepotLot(midX, midZ, 0.5);
+            if (!insideInt && !inCentralDepot) {
               const vBase = sideOffset + i * 2;
               swIndices.push(vBase, vBase + 1, vBase + 2, vBase + 1, vBase + 3, vBase + 2);
             }
@@ -1057,14 +1060,6 @@ export function buildCityWorld(
     roughness: 0.65,
     depthWrite: false,
   });
-  const glassShelterMat = new THREE.MeshPhysicalMaterial({
-    color: '#2c4f70',
-    transparent: true,
-    opacity: 0.42,
-    roughness: 0.14,
-    metalness: 0.12,
-    envMapIntensity: 0.85,
-  });
   const nightGlowMats: Array<{ mat: THREE.MeshStandardMaterial; day: number; night: number }> = [];
   const stopBeaconRings: THREE.Mesh[] = [];
   const stopGroupList: Array<{ stop: (typeof BUS_STOPS)[number]; group: THREE.Group }> = [];
@@ -1078,9 +1073,16 @@ export function buildCityWorld(
     stopGroup.rotation.y = stop.heading;
 
     // Road painted BUS STOP bay decal (scaled per bay width/length in single InstancedMesh)
-    stopDummy.position.set(stop.x, sy + 0.04, stop.z);
-    stopDummy.rotation.set(-Math.PI / 2, stop.heading, 0, 'YXZ');
-    stopDummy.scale.set(stop.bayWidth, stop.bayLength, 1);
+    if (stop.id === 'stop_central_hub') {
+      // Central Metro Bus Depot uses its own signature yellow zig-zag boarding markings
+      stopDummy.position.set(stop.x, -40, stop.z);
+      stopDummy.rotation.set(0, 0, 0);
+      stopDummy.scale.setScalar(0.0001);
+    } else {
+      stopDummy.position.set(stop.x, sy + 0.04, stop.z);
+      stopDummy.rotation.set(-Math.PI / 2, stop.heading, 0, 'YXZ');
+      stopDummy.scale.set(stop.bayWidth, stop.bayLength, 1);
+    }
     stopDummy.updateMatrix();
     stopBayMatrices.push(stopDummy.matrix.clone());
 
@@ -1099,6 +1101,8 @@ export function buildCityWorld(
     stopGroup.add(ringMesh);
     stopBeaconRings.push(ringMesh);
     stopGroupList.push({ stop, group: stopGroup });
+
+    if (stop.id === 'stop_central_hub') continue;
 
     // Slim curb-set collider around shelter back wall & ticket kiosk (well clear of road bays)
     const pl = computeGBusStopPlacement(stop);
@@ -1345,68 +1349,8 @@ export function buildCityWorld(
   // 8. ICONIC LANDMARKS (Terminal Canopy, Clocktower, Ferris Wheel, Lighthouse, University, Depot)
   // =========================================================================
 
-  // A. Central Metro Terminal Canopy at (-19, 68) overhanging bay cleanly
-  {
-    const hub = new THREE.Group();
-    hub.position.set(-19, 0, 68);
-    const roof = new THREE.Mesh(
-      new THREE.BoxGeometry(24, 0.7, 36),
-      new THREE.MeshStandardMaterial({ color: '#0f172a', metalness: 0.6, roughness: 0.3 })
-    );
-    roof.position.y = 7.4;
-    roof.castShadow = true;
-    hub.add(roof);
-
-    const glassSkylight = new THREE.Mesh(
-      new THREE.BoxGeometry(16, 0.85, 30),
-      glassShelterMat
-    );
-    glassSkylight.position.y = 7.45;
-    hub.add(glassSkylight);
-
-    const hubTrimMat = new THREE.MeshStandardMaterial({
-      color: '#0369a1',
-      emissive: '#0ea5e9',
-      emissiveIntensity: 0.08,
-      roughness: 0.35,
-    });
-    nightGlowMats.push({ mat: hubTrimMat, day: 0.08, night: 1.55 });
-    const neonTrim = new THREE.Mesh(
-      new THREE.BoxGeometry(24.3, 0.25, 36.3),
-      hubTrimMat
-    );
-    neonTrim.position.y = 7.15;
-    hub.add(neonTrim);
-
-    for (const pz of [-15, -5, 5, 15]) {
-      const colMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.5, 7.2, 10), pylonMat);
-      colMesh.position.set(-9.5, 3.6, pz);
-      colMesh.castShadow = true;
-      hub.add(colMesh);
-      colliders.push({
-        minX: -29.2,
-        maxX: -27.8,
-        minZ: 68 + pz - 0.7,
-        maxZ: 68 + pz + 0.7,
-        maxY: 7.5,
-        kind: 'pillar',
-      });
-    }
-    const hubSignMat = new THREE.MeshStandardMaterial({
-      map: createBillboardTexture('CENTRAL HUB', 'GRAND METRO TRANSIT', '#0c4a6e', '#0f172a', '#38bdf8'),
-      emissive: '#334155',
-      emissiveIntensity: 0.05,
-      roughness: 0.42,
-    });
-    nightGlowMats.push({ mat: hubSignMat, day: 0.05, night: 0.75 });
-    const signBoard = new THREE.Mesh(
-      new THREE.BoxGeometry(0.4, 2.2, 14),
-      hubSignMat
-    );
-    signBoard.position.set(11.8, 7.6, 0);
-    hub.add(signBoard);
-    group.add(hub);
-  }
+  // A. Central Metro Bus Depot architectural pavilion (-16.0, 68) beside Grand Metro Ave bay (-10.6, 68)
+  group.add(buildCentralBusDepot(textures, colliders, nightGlowMats));
 
   // B. Old Town Heritage Clocktower (-545, -36)
   {
@@ -2433,7 +2377,7 @@ export function buildCityWorld(
         const entry = stopGroupList[i];
         const sy = entry.stop.roadY ?? getSurfaceHeight(entry.stop.x, entry.stop.z);
         entry.group.position.y = sy;
-        if (stopBayIm) {
+        if (stopBayIm && entry.stop.id !== 'stop_central_hub') {
           stopDummy.position.set(entry.stop.x, sy + 0.04, entry.stop.z);
           stopDummy.rotation.set(-Math.PI / 2, entry.stop.heading, 0, 'YXZ');
           stopDummy.scale.set(entry.stop.bayWidth, entry.stop.bayLength, 1);

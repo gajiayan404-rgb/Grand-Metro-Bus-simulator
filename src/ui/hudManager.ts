@@ -72,7 +72,7 @@ export class HudManager {
   private toastContainer!: HTMLElement;
   private cityBuildings: BoxCollider[] = [];
   private staticAtlasCanvas: HTMLCanvasElement | null = null;
-  private lastBusPos = { x: -6, z: 68 };
+  private lastBusPos = { x: -10.6, z: 74 };
   private lastAtlasBus: BusState | null = null;
   private lastAtlasRouteState: ActiveRouteState | null = null;
   private lastAtlasTraffic: TrafficObstacle[] = [];
@@ -577,7 +577,7 @@ export class HudManager {
         <div class="hud-top-center">
           <div id="nav-banner" class="glass-panel nav-banner">
             <div class="nav-top">
-              <span id="nav-stop-title" class="nav-stop-name">Central Metro Terminal</span>
+              <span id="nav-stop-title" class="nav-stop-name">Central Metro Bus Depot</span>
               <span id="nav-stop-dist" class="nav-dist">0 m</span>
             </div>
             <div id="nav-stop-sub" class="nav-sub">Stop 1 of 6 · Align inside green bus bay</div>
@@ -1013,7 +1013,7 @@ export class HudManager {
         }
         if (this.atlasOpen && this.lastAtlasBus && this.lastAtlasRouteState) {
           const renderBus = this.inMenu
-            ? { ...this.lastAtlasBus, x: -6, z: 68, heading: 0 }
+            ? { ...this.lastAtlasBus, x: -10.6, z: 74, heading: 0 }
             : this.lastAtlasBus;
           this.drawAtlas(renderBus, this.lastAtlasRouteState, this.lastAtlasTraffic);
         }
@@ -1103,7 +1103,7 @@ export class HudManager {
     document.getElementById('atlas-modal')?.classList.toggle('hidden', !this.atlasOpen);
     if (this.atlasOpen && this.lastAtlasBus && this.lastAtlasRouteState) {
       const renderBus = this.inMenu
-        ? { ...this.lastAtlasBus, x: -6, z: 68, heading: 0 }
+        ? { ...this.lastAtlasBus, x: -10.6, z: 74, heading: 0 }
         : this.lastAtlasBus;
       this.drawAtlas(renderBus, this.lastAtlasRouteState, this.lastAtlasTraffic);
     }
@@ -1119,7 +1119,7 @@ export class HudManager {
     this.lastAtlasRouteState = routeState;
     this.lastAtlasTraffic = traffic;
     if (!this.atlasOpen) return;
-    const previewBus = this.inMenu ? { ...bus, x: -6, z: 68, heading: 0 } : bus;
+    const previewBus = this.inMenu ? { ...bus, x: -10.6, z: 74, heading: 0 } : bus;
     this.drawAtlas(previewBus, routeState, traffic);
   }
 
@@ -1451,7 +1451,7 @@ export class HudManager {
         `;
       } else {
         const hubs = [
-          ['Central Metro Terminal', '0.0 km'],
+          ['Central Metro Bus Depot', '0.0 km'],
           ['Tokyo Bay Shuto Terminal', '2.8 km'],
           ['Alps Alpine Village', '4.6 km'],
           ['Barcelona Sagrada & Port', '6.9 km'],

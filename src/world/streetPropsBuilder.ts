@@ -7,6 +7,7 @@ import {
 } from '../graphics/textures';
 import { getSurfaceHeight, pointToSegmentDistSq } from './elevation';
 import { BUS_STOPS, DEPOT_REPAIR_ZONE, INTERSECTIONS, ROAD_SEGMENTS } from './roadNetwork';
+import { isInCentralDepotLot } from './centralDepotBuilder';
 import { createLampCoronaMaterial } from './streetLightSystem';
 
 export interface StreetPropsRefs {
@@ -26,6 +27,7 @@ function isSafeSidewalkSpot(x: number, z: number, minRoadEdgeClear = 1.6): boole
   for (const inter of INTERSECTIONS) {
     if (Math.hypot(x - inter.x, z - inter.z) < inter.size * 0.78) return false;
   }
+  if (isInCentralDepotLot(x, z, 2.0)) return false;
   for (const s of BUS_STOPS) {
     if (Math.hypot(x - s.x, z - s.z) < 12) return false;
   }

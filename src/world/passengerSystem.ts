@@ -127,7 +127,9 @@ export function createPassengerSystem(opts?: { deferStream?: boolean }): Passeng
     [10.0, 22, 10.0, 185],
     [10.0, 195, 10.0, 338],
     [10.0, -180, 10.0, -22],
-    [-11.2, 22, -11.2, 165],
+    [-10.1, 112, -10.1, 175],
+    [-21.2, 42, -21.2, 94],
+    [-10.1, -18, -10.1, 28],
     [-10.0, -185, -10.0, -22],
     // Metro Main Street (Downtown, Old Town & East)
     [-290, -10.2, -30, -10.2],

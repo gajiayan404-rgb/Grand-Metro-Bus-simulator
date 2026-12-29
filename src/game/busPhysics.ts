@@ -23,8 +23,8 @@ export interface PhysicsStepResult {
 }
 
 export function createInitialBusState(
-  x = -6.0,
-  z = 68,
+  x = -10.6,
+  z = 74,
   heading = 0,
   overrideY?: number
 ): BusState {
